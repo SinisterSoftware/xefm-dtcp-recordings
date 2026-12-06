@@ -1,0 +1,53 @@
+[extension]
+id = "dtcp-recordings"
+version = "0.4.3"
+api_version = 1
+min_xefm = "1.17.1"
+name = "DTCP Recordings"
+description = "Browse DLNA recordings and explicitly confirm DTCP-IP Moves."
+
+[contributes.actions]
+"dtcp.browse" = { entry = "dtcp_recordings.actions:browse", description = "Discover recorders and browse recordings" }
+"dtcp.open-server" = { entry = "dtcp_recordings.actions:open_server", description = "Browse a recorder by description URL" }
+"dtcp.refresh" = { entry = "dtcp_recordings.actions:refresh", description = "Refresh the current recorder folder" }
+"dtcp.move" = { entry = "dtcp_recordings.actions:move", description = "Move the focused recording to the other pane" }
+"dtcp.stream" = { entry = "dtcp_recordings.actions:stream", description = "Stream the focused recording to mpv" }
+
+[contributes.menus]
+"dtcp.stream" = { menus = ["context"], label = "mpv でストリーミング再生", when = "entry" }
+
+[contributes.path_schemes]
+dtcprec = "dtcp_recordings.paths:SCHEME"
+
+[contributes.attributes.dtcp_channel]
+label = "チャンネル"
+type = "text"
+read = "dtcp_recordings.layout:channel"
+where = ["dtcprec"]
+
+[contributes.attributes.dtcp_start]
+label = "録画開始"
+type = "time"
+read = "dtcp_recordings.layout:start"
+where = ["dtcprec"]
+
+[contributes.attributes.dtcp_duration]
+label = "録画時間"
+type = "duration"
+read = "dtcp_recordings.layout:duration"
+where = ["dtcprec"]
+
+[contributes.layout_extras.dtcp_recordings]
+label = "録画情報"
+when = "dtcp_recordings.layout:in_recordings"
+columns = [
+  { attr = "dtcp_channel", width = 14, replace = "ext" },
+  { attr = "dtcp_duration", format = "clock", width = 9, replace = "size" },
+  { attr = "dtcp_start", format = "dtcp_recordings.layout:format_start", width = 16, replace = "mtime" },
+]
+
+[contributes.key_suggestions]
+"dtcp.stream" = ["Alt-V"]
+
+[requires]
+python_packages = ["pydtcpip>=1.0.2,<2", "aiohttp>=3.14.5,<4"]
