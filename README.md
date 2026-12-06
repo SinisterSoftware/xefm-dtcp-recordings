@@ -4,7 +4,7 @@ XeFM 1.17.1 以降の独立した拡張です。pydtcpip 1.0.2 系と Python 3.1
 
 ## インストール前に
 
-`xefm ext check ext-src\dtcp-recordings` の追加内容: アクション `dtcp.browse`、`dtcp.open-server`、`dtcp.refresh`、`dtcp.move`、`dtcp.stream`、パス方式 `dtcprec`、チャンネル・録画開始・録画時間属性と表示列、右クリックの mpv 再生メニュー、未使用なら `Alt-V` のキー候補、PyPI パッケージ `pydtcpip>=1.0.2,<2` と `aiohttp>=3.14.5,<4`。拡張はユーザーの権限で実行されます。確認して許可した場合のみ `xefm ext install ext-src\dtcp-recordings` を実行し、依存パッケージの同期を承認してください。後から同期する場合は **Tools > Advanced > Sync Python Packages** を使用します。完了後、**Tools > Reload Configuration** または XeFM の再起動で反映します。
+`xefm ext check github:SinisterSoftware/xefm-dtcp-recordings@main` の追加内容: アクション `dtcp.browse`、`dtcp.open-server`、`dtcp.refresh`、`dtcp.move`、`dtcp.stream`、パス方式 `dtcprec`、チャンネル・録画開始・録画時間属性と表示列、右クリックの mpv 再生メニュー、未使用なら `Alt-V` のキー候補、PyPI パッケージ `pydtcpip>=1.0.2,<2` と `aiohttp>=3.14.5,<4`。拡張はユーザーの権限で実行されます。確認して許可した場合のみ `xefm ext install github:SinisterSoftware/xefm-dtcp-recordings@main` を実行し、依存パッケージの同期を承認してください。後から同期する場合は **Tools > Advanced > Sync Python Packages** を使用します。完了後、**Tools > Reload Configuration** または XeFM の再起動で反映します。
 
 拡張を更新するときは、実行中の録画タスクを終了してからインストールし、XeFM を再起動してください。設定の再読み込みでも拡張モジュールは再読込されますが、実行中のタスクは以前のコードを保持する場合があります。
 
