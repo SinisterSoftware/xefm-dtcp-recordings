@@ -5,6 +5,7 @@ api_version = 1
 min_xefm = "1.17.1"
 name = "DTCP Recordings"
 description = "Browse DLNA recordings and explicitly confirm DTCP-IP Moves."
+updates = "github:SinisterSoftware/xefm-dtcp-recordings"
 
 [contributes.actions]
 "dtcp.browse" = { entry = "dtcp_recordings.actions:browse", description = "Discover recorders and browse recordings" }
