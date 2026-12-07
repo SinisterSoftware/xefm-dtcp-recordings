@@ -8,7 +8,13 @@ XeFM 1.17.1 以降の独立した拡張です。pydtcpip 1.0.2 系と Python 3.1
 
 拡張を更新するときは、実行中の録画タスクを終了してからインストールし、XeFM を再起動してください。設定の再読み込みでも拡張モジュールは再読込されますが、実行中のタスクは以前のコードを保持する場合があります。
 
-XeFM の `requires`、`attributes`、`layout_extras`、`menus`、`ctx.run_task`、`ctx.choose`、`ctx.input`、`ctx.confirm` は Preview API であり、将来のリリースで変更される可能性があります。
+## バージョンと更新
+
+この拡張はリポジトリのルートにあるため、公開するバージョンにはマニフェストのバージョンと一致する `vX.Y.Z` タグを付けます。現在の `0.4.3` は、更新元を含む変更が反映された後に `v0.4.3` を付け、以後もバージョンを上げるたびに対応するタグを付けてください。GitHub Releases は必須ではありません。
+
+更新元のない既存のインストールは、この変更が反映された後に上記の `@main` から一度再インストールしてください。以後は `xefm ext outdated` で確認し、`xefm ext upgrade dtcp-recordings` または **Tools > Advanced > Check for Extension Updates** から更新できます。
+
+XeFM の `updates`、`requires`、`attributes`、`layout_extras`、`menus`、`ctx.run_task`、`ctx.choose`、`ctx.input`、`ctx.confirm` は Preview API であり、将来のリリースで変更される可能性があります。
 
 ## 準備と使い方
 
